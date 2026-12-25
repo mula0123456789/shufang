@@ -44,7 +44,7 @@ const west=(raw,title)=>{const B=body(raw).split(/\n[ \t]*\n+/).map(b=>b.replace
   return{ch}};
 /* 中文古登堡文本常有硬换行，先接回整段 */
 const zhpg=(raw,title)=>{const R=body(raw).split('\n'),n=R.map(x=>x.trim().length).filter(Boolean).sort((a,b)=>a-b),wrap=n[Math.floor(n.length*.95)]<=60&&n[n.length>>1]>20;
-  if(!wrap){const o=[];for(const x of R){const s=x.trim();if(!s)continue;const p=o[o.length-1];if(p&&p.length>30&&/[^\x00-\x7f。！？”’：；…）】』」]$/.test(p)&&!/^第.{1,6}[回章卷]/.test(s))o[o.length-1]+=s;else o.push(s)}return zh(o.join('\n'),title)}const o=[];let c=null;for(const x of R){const s=x.trim();if(!s){if(c)o.push(c);c=null;continue}if(c===null||/^([　]{1,}| {2,})/.test(x)){if(c)o.push(c);c=s}else c+=s}if(c)o.push(c);return zh(o.join('\n'),title)};
+  if(!wrap){const o=[];for(const x of R){const s=x.trim();if(!s)continue;const p=o[o.length-1];if(p&&p.length>30&&/[^\x00-\x7f。！？”’：；…）】』」]$/.test(p)&&![s,p].some(y=>/^第.{1,6}[回章卷]/.test(y)))o[o.length-1]+=s;else o.push(s)}return zh(o.join('\n'),title)}const o=[];let c=null;for(const x of R){const s=x.trim();if(!s){if(c)o.push(c);c=null;continue}if(c===null||/^([　]{1,}| {2,})/.test(x)){if(c)o.push(c);c=s}else c+=s}if(c)o.push(c);return zh(o.join('\n'),title)};
 const decode=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}};
 return{zh,west,zhpg,decode}})();
 if(typeof module!=='undefined')module.exports=Text;
